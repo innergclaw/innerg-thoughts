@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InnerG Thoughts | Nasir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --green: #00FF88;
+      --green-dim: #00cc6a;
+      --bg: #000000;
+      --bg-secondary: #0a0a0a;
+      --text: #ffffff;
+      --text-dim: #888888;
+      --border: #1a1a1a;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Grid background */
+    .grid-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Header */
+    header {
+      padding: 2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--green);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--green);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: black;
+      font-size: 1.2rem;
+    }
+
+    nav a {
+      color: var(--text-dim);
+      text-decoration: none;
+      margin-left: 2rem;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 6rem 2rem 4rem;
+      text-align: center;
+    }
+
+    .hero-tag {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--green);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.1em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero p {
+      color: var(--text-dim);
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* Thoughts Grid */
+    .thoughts-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--green);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+    }
+
+    .thoughts-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .thought-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .thought-card:hover {
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .thought-meta {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .thought-tag {
+      background: rgba(0, 255, 136, 0.1);
+      color: var(--green);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .thought-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .thought-excerpt {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .thought-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      color: var(--green);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .thought-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Single thought view */
+    .thought-full {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .thought-full .thought-content {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .thought-full .thought-content p {
+      margin-bottom: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 900px;
+      margin: 4rem auto 0;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    /* Terminal cursor */
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      height: 1.2em;
+      background: var(--green);
+      margin-left: 2px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      header {
+        padding: 1rem;
+      }
+
+      nav a {
+        margin-left: 1rem;
+        font-size: 0.8rem;
+      }
+
+      .hero {
+        padding: 4rem 1rem 2rem;
+      }
+
+      .thoughts-section {
+        padding: 1rem;
+      }
+
+      .thought-card {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <header>
+    <a href="index.html" class="logo">
+      <div class="logo-icon">G</div>
+      INNERG THOUGHTS
+    </a>
+    <nav>
+      <a href="https://innergclaw.github.io/innerg-ecosystem/">ECOSYSTEM</a>
+      <a href="https://innergclaw.github.io/innerg-learn/">LEARN</a>
+      <a href="https://youtube.com/@innergintel">YOUTUBE</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="hero-tag">// PERSONAL THOUGHT SPACE</div>
+    <h1>Where I dump <span>ideas</span>.</h1>
+    <p>Raw thoughts on AI, automation, building, and the future. No algorithm. No feed. Just ideas.</p>
+  </main>
+
+  <section class="thoughts-section">
+    <div class="section-header">
+      <span class="section-title">> LATEST THOUGHTS</span>
+      <span class="section-title" style="color: var(--text-dim);">4 ENTRIES</span>
+    </div>
+
+    <div class="thoughts-grid">
+
+      <!-- Thought 1 -->
+      <article class="thought-card">
+        <div class="thought-meta">
+          <span class="thought-tag">AI</span>
+          <span>2026-03-04</span>
+        </div>
+        <h2 class="thought-title">AI Won't Wait. Neither Should You.</h2>
+        <p class="thought-excerpt">The shift is already happening. While most scroll past it, the next decade will split the AI-literate from the AI-dependent. This isn't hype. This is survival strategy...</p>
+        <a href="thoughts/ai-wont-wait.html" class="thought-link">Read more →</a>
+      </article>
+
+      <!-- Thought 2 -->
+      <article class="thought-card">
+        <div class="thought-meta">
+          <span class="thought-tag">BUILDING</span>
+          <span>2026-03-04</span>
+        </div>
+        <h2 class="thought-title">Vibe Coding Your Own Tools</h2>
+        <p class="thought-excerpt">Pretty insane that I can just vibe code any web app I want, run it on a port of my laptop, and then access it on my phone via Tailscale. No deployment, no app store, all free...</p>
+        <a href="thoughts/vibe-coding.html" class="thought-link">Read more →</a>
+      </article>
+
+      <!-- Thought 3 -->
+      <article class="thought-card">
+        <div class="thought-meta">
+          <span class="thought-tag">PHILOSOPHY</span>
+          <span>2026-03-01</span>
+        </div>
+        <h2 class="thought-title">Evolution Favors Action</h2>
+        <p class="thought-excerpt">The people who win aren't the smartest. They're the ones who move. Analysis paralysis is real. You can think yourself into a corner, or you can build your way out...</p>
+        <a href="thoughts/evolution-favors-action.html" class="thought-link">Read more →</a>
+      </article>
+
+      <!-- Thought 4 -->
+      <article class="thought-card">
+        <div class="thought-meta">
+          <span class="thought-tag">STRATEGY</span>
+          <span>2026-02-28</span>
+        </div>
+        <h2 class="thought-title">Own Your Stack</h2>
+        <p class="thought-excerpt">Most businesses don't own their website. They rent it from Wix, Squarespace, Shopify. One policy change and they're gone. The real move? Own your infrastructure...</p>
+        <a href="thoughts/own-your-stack.html" class="thought-link">Read more →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>Built by <a href="https://github.com/innergclaw">InnerGClaw</a> | <a href="https://innergclaw.github.io/innerg-ecosystem/">InnerG Intel</a></p>
+    <p style="margin-top: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;">Become intelligence.<span class="cursor"></span></p>
+  </footer>
+
+</body>
+</html>
